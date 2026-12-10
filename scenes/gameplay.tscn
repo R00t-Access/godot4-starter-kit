@@ -1,0 +1,164 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/gameplay.gd" id="1_gp"]
+[ext_resource type="Script" path="res://scripts/player.gd" id="2_pl"]
+[ext_resource type="Texture2D" path="res://assets/player.png" id="3_pt"]
+[ext_resource type="Script" path="res://scripts/pickup.gd" id="4_pk"]
+[ext_resource type="Texture2D" path="res://assets/coin.png" id="5_cn"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="6_hud"]
+[ext_resource type="PackedScene" path="res://scenes/pause_menu.tscn" id="7_pm"]
+
+[sub_resource type="RectangleShape2D" id="Shape_player"]
+size = Vector2(24, 44)
+
+[sub_resource type="CircleShape2D" id="Shape_coin"]
+radius = 12.0
+
+[sub_resource type="RectangleShape2D" id="Shape_GroundLeft"]
+size = Vector2(700, 40)
+
+[sub_resource type="RectangleShape2D" id="Shape_GroundRight"]
+size = Vector2(700, 40)
+
+[sub_resource type="RectangleShape2D" id="Shape_PlatformA"]
+size = Vector2(160, 20)
+
+[sub_resource type="RectangleShape2D" id="Shape_PlatformB"]
+size = Vector2(160, 20)
+
+[sub_resource type="RectangleShape2D" id="Shape_PlatformC"]
+size = Vector2(160, 20)
+
+[node name="Gameplay" type="Node2D"]
+script = ExtResource("1_gp")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+offset_left = -400.0
+offset_top = -300.0
+offset_right = 2000.0
+offset_bottom = 1000.0
+color = Color(0.55, 0.75, 0.9, 1)
+
+[node name="Platforms" type="Node2D" parent="."]
+
+[node name="GroundLeft" type="StaticBody2D" parent="Platforms"]
+position = Vector2(350, 560)
+
+[node name="Shape" type="CollisionShape2D" parent="Platforms/GroundLeft"]
+shape = SubResource("Shape_GroundLeft")
+
+[node name="Visual" type="ColorRect" parent="Platforms/GroundLeft"]
+offset_left = -350.0
+offset_top = -20.0
+offset_right = 350.0
+offset_bottom = 20.0
+color = Color(0.32, 0.4, 0.3, 1)
+
+[node name="GroundRight" type="StaticBody2D" parent="Platforms"]
+position = Vector2(1250, 560)
+
+[node name="Shape" type="CollisionShape2D" parent="Platforms/GroundRight"]
+shape = SubResource("Shape_GroundRight")
+
+[node name="Visual" type="ColorRect" parent="Platforms/GroundRight"]
+offset_left = -350.0
+offset_top = -20.0
+offset_right = 350.0
+offset_bottom = 20.0
+color = Color(0.32, 0.4, 0.3, 1)
+
+[node name="PlatformA" type="StaticBody2D" parent="Platforms"]
+position = Vector2(500, 440)
+
+[node name="Shape" type="CollisionShape2D" parent="Platforms/PlatformA"]
+shape = SubResource("Shape_PlatformA")
+
+[node name="Visual" type="ColorRect" parent="Platforms/PlatformA"]
+offset_left = -80.0
+offset_top = -10.0
+offset_right = 80.0
+offset_bottom = 10.0
+color = Color(0.32, 0.4, 0.3, 1)
+
+[node name="PlatformB" type="StaticBody2D" parent="Platforms"]
+position = Vector2(800, 360)
+
+[node name="Shape" type="CollisionShape2D" parent="Platforms/PlatformB"]
+shape = SubResource("Shape_PlatformB")
+
+[node name="Visual" type="ColorRect" parent="Platforms/PlatformB"]
+offset_left = -80.0
+offset_top = -10.0
+offset_right = 80.0
+offset_bottom = 10.0
+color = Color(0.32, 0.4, 0.3, 1)
+
+[node name="PlatformC" type="StaticBody2D" parent="Platforms"]
+position = Vector2(1100, 440)
+
+[node name="Shape" type="CollisionShape2D" parent="Platforms/PlatformC"]
+shape = SubResource("Shape_PlatformC")
+
+[node name="Visual" type="ColorRect" parent="Platforms/PlatformC"]
+offset_left = -80.0
+offset_top = -10.0
+offset_right = 80.0
+offset_bottom = 10.0
+color = Color(0.32, 0.4, 0.3, 1)
+
+[node name="Pickup" type="Area2D" parent="."]
+position = Vector2(500, 400)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("4_pk")
+
+[node name="Sprite" type="Sprite2D" parent="Pickup"]
+texture = ExtResource("5_cn")
+
+[node name="Shape" type="CollisionShape2D" parent="Pickup"]
+shape = SubResource("Shape_coin")
+
+[node name="Pickup2" type="Area2D" parent="."]
+position = Vector2(800, 320)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("4_pk")
+
+[node name="Sprite" type="Sprite2D" parent="Pickup2"]
+texture = ExtResource("5_cn")
+
+[node name="Shape" type="CollisionShape2D" parent="Pickup2"]
+shape = SubResource("Shape_coin")
+
+[node name="Pickup3" type="Area2D" parent="."]
+position = Vector2(1100, 400)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("4_pk")
+
+[node name="Sprite" type="Sprite2D" parent="Pickup3"]
+texture = ExtResource("5_cn")
+
+[node name="Shape" type="CollisionShape2D" parent="Pickup3"]
+shape = SubResource("Shape_coin")
+
+[node name="Player" type="CharacterBody2D" parent="." groups=["player"]]
+position = Vector2(100, 510)
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("2_pl")
+
+[node name="Sprite" type="Sprite2D" parent="Player"]
+texture = ExtResource("3_pt")
+
+[node name="Shape" type="CollisionShape2D" parent="Player"]
+shape = SubResource("Shape_player")
+
+[node name="Camera" type="Camera2D" parent="Player"]
+limit_left = 0
+limit_right = 1600
+limit_bottom = 720
+
+[node name="HUD" parent="." instance=ExtResource("6_hud")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("7_pm")]
