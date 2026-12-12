@@ -53,6 +53,8 @@ project.godot
 
 ## Pro edition
 
+> RootBench **Lite** (free, MIT). Browse other RootBench products on the [RootBench store](https://rootbench.gumroad.com/).
+
 Adds a reusable component library (state machine, event bus, object pool, JSON save system, scene fade transitions), a richer sample game, and Linux/Windows export presets.
 
 ## License
